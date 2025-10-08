@@ -59,7 +59,7 @@ echo "20 3 0.0 100 0.0001" | ./cgSolver
 
 ### Pré-requisitos
 
-  - Compilador C (como o **GCC**)
+  - Compilador C
   - Utilitário **Make**
 
 ### Instruções
