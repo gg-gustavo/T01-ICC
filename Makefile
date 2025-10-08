@@ -1,41 +1,42 @@
-        CC = gcc
+CC = gcc
+CFLAGS = -O3 -Wall -Werror
+LFLAGS = -lm
 
-    CFLAGS = -O0
-    LFLAGS = -lm
-
-      PROG = cgSolver
-      MODULES = utils \
-	        pcgc \
-                $(PROG)
-      OBJS = $(addsuffix .o,$(MODULES))
-      SRCS = $(addsuffix .c,$(MODULES)) $(addsuffix .h,$(MODULES))
+PROG = cgSolver
+# Adicionado cgSolver aos módulos
+MODULES = utils sislin $(PROG) 
+OBJS = $(addsuffix .o,$(MODULES))
+SRCS = $(addsuffix .c,$(MODULES))
 
 # Lista de arquivos para distribuição
-DISTFILES = *.c *.h Makefile LEIAME
-DISTDIR = login1-login2
+DISTFILES = *.c *.h Makefile README.md
+DISTDIR = ggr20
 
 .PHONY: clean purge dist all
 
-%.o: %.c %.h utils.h
-	$(CC) -c $(CFLAGS) $<
+all: $(PROG)
 
-$(PROG):  $(OBJS)
-	$(CC) -o $@ $^ $(LFLAGS)
+%.o: %.c
+	$(CC) -c $(CFLAGS) $< -o $@
 
-debug:   CFLAGS+=-D__DEBUG__
-debug: $(PROG)
+# Correção: A dependência estava em outra linha
+$(PROG): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
+debug: CFLAGS += -g -D__DEBUG__
+debug: all
 
 clean:
 	@echo "Limpando sujeira ....."
-	@rm -rf core *~ *.bak
+	@rm -f *.o *~ *.bak core
 
 purge: clean
 	@echo "Fazendo a faxina ....."
-	@rm -f a.out *.o $(PROG)
-
+	@rm -f $(PROG)
 
 dist: purge
 	@echo "Gerando arquivo de distribuição ($(DISTDIR).tgz) ..."
-	@ln -s . $(DISTDIR)
-	@tar -chzvf $(DISTDIR).tgz $(addprefix ./$(DISTDIR)/, $(DISTFILES))
-	@rm -f $(DISTDIR)
+	@mkdir -p $(DISTDIR)
+	@cp $(DISTFILES) $(DISTDIR)/
+	@tar -czvf $(DISTDIR).tgz $(DISTDIR)
+	@rm -rf $(DISTDIR)
