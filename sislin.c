@@ -1,5 +1,3 @@
-// Arquivo: sislin.c (CONTEÚDO CORRETO)
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

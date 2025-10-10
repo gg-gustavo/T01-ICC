@@ -1,5 +1,3 @@
-// Arquivo: cgSolver.c (CONTEÚDO CORRETO)
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -7,7 +5,6 @@
 #include "utils.h"
 #include "sislin.h"
 
-// Funções auxiliares adaptadas para a representação de matriz 1D
 void mult_mat_vetor(real_t *A, real_t *v, int n, real_t *res) {
     for (int i = 0; i < n; ++i) {
         res[i] = 0.0;
@@ -61,7 +58,7 @@ int main() {
         }
     }
 
-    // Agora podemos liberar a matriz A original
+    // liberar a matriz A original
     for(int i = 0; i < n; ++i) free(A[i]);
     free(A);
 
@@ -72,7 +69,6 @@ int main() {
     free(A_flat); // A_flat já foi usado e não é mais necessário
     free(b);
     
-    // O resto do código continua como antes...
     rtime_t inicio_pc = timestamp();
     real_t *M_diag = NULL;
     if (w == 0.0) {

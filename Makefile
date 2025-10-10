@@ -19,7 +19,6 @@ all: $(PROG)
 %.o: %.c
 	$(CC) -c $(CFLAGS) $< -o $@
 
-# Correção: A dependência estava em outra linha
 $(PROG): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
